@@ -1,6 +1,7 @@
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class GestorLocalidad {
@@ -28,18 +29,74 @@ public class GestorLocalidad {
         }
     }
 
-    public void consultarLocalidad(){
+    public void consultarLocalidad(Scanner sc,Session session){
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            System.out.print("Introduzca el id de la localidad: ");
+            String idlocalidad = sc.nextLine().trim();
 
+            Localidad localidad = session.get(Localidad.class, idlocalidad);
+            if (localidad != null) {
+                System.out.println(localidad);
+            } else {
+                System.out.println("No existe ninguna localidad con el id: " + idlocalidad);
+            }
+            tx.commit();
+        } catch (Exception e) {
+                tx.rollback();
+            System.out.println("Error al consultar la localidad: " + e.getMessage());
+        }
     }
 
-    public void actuallizarCenso(){
+    public void actuallizarCenso(Scanner sc,Session session){
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            System.out.print("Introduzca el id de la localidad: ");
+            String idlocalidad = sc.nextLine().trim();
 
+            Localidad localidad = session.get(Localidad.class, idlocalidad);
+            if (localidad != null) {
+                System.out.print("Introduzca el nuevo censo de la localidad: ");
+                int nuevoCenso = Integer.parseInt(sc.nextLine().trim());
+                localidad.setCenso(nuevoCenso);
+                session.merge(localidad);
+                tx.commit();
+                System.out.println("Censo actualizado correctamente.");
+            } else {
+                System.out.println("No existe ninguna localidad con el id: " + idlocalidad);
+                tx.rollback();
+            }
+        } catch (Exception e) {
+                tx.rollback();
+            System.out.println("Censo no actualizado: " + e.getMessage());
+        }
     }
 
-    public void eliminarLocalidad(){
+    public void eliminarLocalidad(Scanner sc,Session session){
+        Transaction tx=null;
+        try{
+            tx=session.beginTransaction();
+            System.out.print("Introduzca el id de la localidad: ");
+            String idlocalidad = sc.nextLine().trim();
+            Localidad localidad = session.get(Localidad.class, idlocalidad);
+            if (localidad != null) {
+                session.remove(localidad);
+                tx.commit();
+                System.out.println("Localidad eliminado correctamente.");
+            }
 
+        }catch(Exception e){
+            tx.rollback();
+            System.out.println("Error al eliminar la localidad: "+e.getMessage());
+        }
     }
-    public void mosatrarLocalidades(){
+    public void mostrarLocalidades(Scanner sc,Session session){
+        List<Localidad> localidades=session.createQuery("from Localidad").getResultList();
+        for(Localidad localidad:localidades){
+            System.out.println(localidad);
+        }
 
     }
 }

@@ -4,7 +4,6 @@ import jakarta.persistence.*;
 @Table(name="localidades")
 public class Localidad {
     @Id
-    @GeneratedValue(strategy= GenerationType.IDENTITY)
     @Column(name = "cod_loc")
     private String id;
     private String nombre;
