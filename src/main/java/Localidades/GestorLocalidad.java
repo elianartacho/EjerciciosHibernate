@@ -1,3 +1,5 @@
+package Localidades;
+
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
@@ -84,7 +86,7 @@ public class GestorLocalidad {
             if (localidad != null) {
                 session.remove(localidad);
                 tx.commit();
-                System.out.println("Localidad eliminado correctamente.");
+                System.out.println("Localidades.Localidad eliminado correctamente.");
             }
 
         }catch(Exception e){

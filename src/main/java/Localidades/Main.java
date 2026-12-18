@@ -1,3 +1,5 @@
+package Localidades;
+
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 

@@ -1,3 +1,5 @@
+package Localidades;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -64,7 +66,7 @@ public class Localidad {
 
     @Override
     public String toString() {
-        return "Localidad{" +
+        return "Localidades.Localidad{" +
                 "id=" + id +
                 ", nombre='" + nombre + '\'' +
                 ", censo=" + censo +

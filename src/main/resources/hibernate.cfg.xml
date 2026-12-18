@@ -11,7 +11,7 @@
         <!-- URL de conexión (modificar el nombre de la base de datos
        si es necesario) -->
         <property name="hibernate.connection.url">
-            jdbc:mysql://localhost:3306/geografia
+            jdbc:mysql://localhost:3306/colegio
         </property>
         <!-- Credenciales de acceso (sustituir por las
        correspondientes) -->
@@ -32,7 +32,8 @@
         <property name="hibernate.format_sql">
             true
         </property>
-        <mapping class="Localidad"/>
+        <mapping class="Colegio.Alumno"/>
+        <mapping class="Colegio.Cambio"/>
 
     </session-factory>
 </hibernate-configuration>
