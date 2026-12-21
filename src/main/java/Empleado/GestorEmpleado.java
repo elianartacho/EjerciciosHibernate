@@ -83,7 +83,7 @@ public class GestorEmpleado {
                     .getResultList();
 
             for (Retenciones fila : listaActualizada) {
-                System.out.println(fila);
+                System.out.println(fila.toString());
             }
         }catch (Exception e) {
             tx.rollback();

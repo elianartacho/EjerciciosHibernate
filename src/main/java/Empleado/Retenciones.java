@@ -82,4 +82,16 @@ public class Retenciones {
     public void setSalarioNeto(double salarioNeto) {
         this.salarioNeto = salarioNeto;
     }
+
+    @Override
+    public String toString() {
+        return "Retenciones{" +
+                "id=" + id +
+                ", nombreEmpleado='" + nombreEmpleado + '\'' +
+                ", nombreDepartamento='" + nombreDepartamento + '\'' +
+                ", salarioBruto=" + salarioBruto +
+                ", retencion=" + retencion +
+                ", salarioNeto=" + salarioNeto +
+                '}';
+    }
 }
