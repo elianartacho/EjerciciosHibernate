@@ -1,9 +1,9 @@
 package Empleado;
 
 import jakarta.persistence.*;
-import org.hibernate.List;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "departamento")
