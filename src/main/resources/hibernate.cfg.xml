@@ -32,8 +32,9 @@
         <property name="hibernate.format_sql">
             true
         </property>
-        <mapping class="Colegio.Alumno"/>
-        <mapping class="Colegio.Cambio"/>
+        <mapping class="Empleado.Empleado"/>
+        <mapping class="Empleado.Departamento"/>
+        <mapping class="Empleado.Retenciones"/>
 
     </session-factory>
 </hibernate-configuration>
